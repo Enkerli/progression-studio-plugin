@@ -93,8 +93,15 @@ html = html.replace("<head>", "<head>" + prelude);
 // and the two together are what make a mismatch visible: a bundle newer than the
 // binary means it was rebuilt but never embedded and relinked, which is how a
 // two-day-old Serpe UI shipped on 2026-07-29 with nothing on screen to say so.
+//
+// Two traps here, both of which shipped (fixed 2026-12-04):
+//  * This is a template literal, so a JS string inside it needs `\\n` for a
+//    newline. A bare `\n` becomes a real line break inside a quoted string, a
+//    syntax error, and the badge silently never appeared.
+//  * It goes at the end of <head>, AFTER the error-overlay prelude, so an
+//    error in it shows on screen instead of failing before anything listens.
 const stamp = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
-html = html.replace("<head>", "<head>" + `<script>
+html = html.replace("</head>", () => `<script>
 window.__BUILD_TAG__ = ${JSON.stringify(stamp)};
 (() => { const show = () => {
   if (!document.body || document.getElementById('es-build-tag')) return;
@@ -103,8 +110,8 @@ window.__BUILD_TAG__ = ${JSON.stringify(stamp)};
   const el = document.createElement('div'); el.id = 'es-build-tag';
   el.textContent = bin ? ('UI ' + ui + '  \u00b7  bin ' + bin + (stale ? '  \u26a0' : ''))
                        : ('UI ' + ui + '  \u00b7  bin \u2014');
-  el.title = bin ? ('WebUI bundle built ' + ui + '\nBinary produced ' + bin
-      + (stale ? '\n\nWARNING: the bundle is newer than the binary running it — rebuild and reinstall.' : ''))
+  el.title = bin ? ('WebUI bundle built ' + ui + '\\nBinary produced ' + bin
+      + (stale ? '\\n\\nWARNING: the bundle is newer than the binary running it — rebuild and reinstall.' : ''))
     : ('WebUI bundle built ' + ui + ' \u2014 no native stamp (webapp, or an older plugin build)');
   el.style.cssText = 'position:fixed;right:6px;bottom:4px;z-index:2147483000;'
     + 'font:10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;'
