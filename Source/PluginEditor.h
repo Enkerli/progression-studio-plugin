@@ -17,8 +17,8 @@ public:
               { { "/index.html", { BinaryData::index_html, BinaryData::index_htmlSize, "text/html; charset=utf-8" } } },
               {
                   { "uiReady", [this] (const juce::var&) { pageReady = true; sendSavedState(); } },
-                  { "enkerliSetClip", [this] (const juce::var& v) { applyClip (v); } },
-                  { "enkerliClearClip", [this] (const juce::var&) { proc.scheduler.clear(); } },
+                  { "enkerliSetClip", [this] (const juce::var& v) { proc.setClipFromPage (v); } },
+                  { "enkerliClearClip", [this] (const juce::var&) { proc.clearClipFromPage(); } },
                   { "enkerliState", [this] (const juce::var& v) { proc.storeUiState (juce::JSON::toString (v)); } },
                   { "enkerliSaveFile", [this] (const juce::var& v) { saveFile (v); } },
                   { "enkerliOpenFile", [this] (const juce::var& v) { openFile (v); } },
@@ -71,27 +71,7 @@ private:
             });
     }
 
-    void applyClip (const juce::var& v)
-    {
-        enkerli::MidiClipScheduler::Clip clip;
-        clip.lengthBeats = static_cast<double> (v.getProperty ("lengthBeats", 0.0));
-        clip.loop = static_cast<bool> (v.getProperty ("loop", true));
-        if (auto* arr = v.getProperty ("notes", juce::var()).getArray())
-        {
-            for (const auto& n : *arr)
-            {
-                enkerli::ClipNote note;
-                note.startBeat = static_cast<double> (n.getProperty ("startBeat", 0.0));
-                note.lengthBeats = static_cast<double> (n.getProperty ("lengthBeats", 1.0));
-                note.pitch = static_cast<int> (n.getProperty ("pitch", 60));
-                note.velocity = static_cast<int> (n.getProperty ("velocity", 96));
-                note.channel = juce::jlimit (1, 16, static_cast<int> (n.getProperty ("channel", 1)));
-                clip.notes.push_back (note);
-            }
-        }
-        // Strict host sync: the host's play button is the play button.
-        proc.scheduler.setClip (std::move (clip));
-    }
+    // (The clip conversion moved to the processor, which now keeps the clip as session state.)
 
     void timerCallback() override
     {
