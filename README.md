@@ -2,7 +2,7 @@
 
 The corpus-driven jazz progression generator as an AUv3/AU/VST3 **MIDI
 processor** (aumi): generate and curate progressions in the WebView UI —
-the same code as the [music-suite webapp](https://github.com/Enkerli/music-suite)
+the same code as the [mtilt-suite webapp](https://github.com/Enkerli/mtilt-suite)
 in plugin mode — while the host plays them, strictly transport-synced
 (the host's play button is the play button; tempo changes followed).
 Session state (key, engine, seed, **curation profile**) persists in the
@@ -31,7 +31,7 @@ corpus, GPL — counts of chord changes only, attributed).
 
 ## Suite handoff
 
-This repo is part of the Enkerli music suite. For the whole-suite picture —
+This repo is part of the MTILT Suite. For the whole-suite picture —
 repo map, conventions (leftmost-LSB bit order, structural spelling),
 build/validation ladders, and open queues — start at the suite handoff:
-<https://github.com/Enkerli/music-suite/blob/main/HANDOFF.md>.
+<https://github.com/Enkerli/mtilt-suite/blob/main/HANDOFF.md>.
