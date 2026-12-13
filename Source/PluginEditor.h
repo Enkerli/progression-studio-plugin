@@ -24,8 +24,8 @@ public:
                   { "enkerliSaveFile", [this] (const juce::var& v) { saveFile (v); } },
                   { "enkerliOpenFile", [this] (const juce::var& v) { openFile (v); } },
                   // A saved progression, kept in the suite's shared library folder too (SuiteLibrary.h)
-                  { "suiteLibrarySave", [this] (const juce::var& v)
-                      { web.emit ("suiteLibrarySaved", enkerli::suitelib::save (v.getProperty ("file", "").toString(),
+                  { "enkerliLibrarySave", [this] (const juce::var& v)
+                      { web.emit ("enkerliLibrarySaved", enkerli::suitelib::save (v.getProperty ("file", "").toString(),
                                                                                v.getProperty ("text", "").toString())); } },
               })
     {

@@ -14,8 +14,8 @@
  *
  * ProgGenie only adds: save() writes one new file for a progression the
  * page saved (app "proggenie"), and never replaces, changes or removes a file
- * that is there. The page sends suiteLibrarySave {file, text}; the answer is
- * suiteLibrarySaved {file, ok, error?} (apps/progression-studio/src/App.jsx).
+ * that is there. The page sends enkerliLibrarySave {file, text}; the answer is
+ * enkerliLibrarySaved {file, ok, error?} (apps/progression-studio/src/App.jsx).
  */
 #include <juce_core/juce_core.h>
 
