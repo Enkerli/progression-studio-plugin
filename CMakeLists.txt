@@ -39,7 +39,7 @@ if(APPLE)
         enkerli-juce/src/FileImport.mm)
 endif()
 
-# The web UI: a single-file bundle generated from the music-suite monorepo
+# The web UI: a single-file bundle generated from the mtilt-suite monorepo
 # app (apps/progression-studio) by WebUI/build.mjs. The generated file is
 # committed so the plugin builds without node; regenerate after app changes.
 juce_add_binary_data(ProgressionStudioWebUI
