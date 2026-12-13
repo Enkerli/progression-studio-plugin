@@ -5,6 +5,7 @@
 #include "../enkerli-juce/src/FileImport.h"
 #include "../enkerli-juce/src/RuntimeInfo.h"
 #include "BinaryDataWebUI.h"
+#include "SuiteLibrary.h"
 
 class ProgressionStudioEditor : public juce::AudioProcessorEditor,
                                 private juce::Timer
@@ -22,6 +23,10 @@ public:
                   { "enkerliState", [this] (const juce::var& v) { proc.storeUiState (juce::JSON::toString (v)); } },
                   { "enkerliSaveFile", [this] (const juce::var& v) { saveFile (v); } },
                   { "enkerliOpenFile", [this] (const juce::var& v) { openFile (v); } },
+                  // A saved progression, kept in the suite's shared library folder too (SuiteLibrary.h)
+                  { "suiteLibrarySave", [this] (const juce::var& v)
+                      { web.emit ("suiteLibrarySaved", enkerli::suitelib::save (v.getProperty ("file", "").toString(),
+                                                                               v.getProperty ("text", "").toString())); } },
               })
     {
         addAndMakeVisible (web);
