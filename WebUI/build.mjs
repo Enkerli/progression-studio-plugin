@@ -21,19 +21,22 @@ import { tmpdir } from "node:os";
 // centralised under ~/Documents/Coding — so `node WebUI/build.mjs` silently
 // pointed at nothing, and "regenerate after app changes" quietly did not
 // (found 2026-07-30). Probe the same layouts the CMake side documents:
-// an explicit argument, $MUSIC_SUITE, a sibling checkout, or this repo nested
+// an explicit argument, $MTILT_SUITE or $MUSIC_SUITE, a sibling checkout
+// (named mtilt-suite or music-suite), or this repo nested
 // inside the monorepo. Fail loudly rather than build the wrong tree.
 const appDir = (() => {
   const candidates = [
     process.argv[2],
+    process.env.MTILT_SUITE && join(process.env.MTILT_SUITE, "apps/progression-studio"),
     process.env.MUSIC_SUITE && join(process.env.MUSIC_SUITE, "apps/progression-studio"),
+    resolve(import.meta.dirname, "../../mtilt-suite/apps/progression-studio"),  // sibling, the repo's name since its rename
     resolve(import.meta.dirname, "../../music-suite/apps/progression-studio"),  // sibling
     resolve(import.meta.dirname, "../../../apps/progression-studio"),           // nested
   ].filter(Boolean).map((p) => resolve(p));
   const found = candidates.find((p) => existsSync(join(p, "package.json")));
   if (!found) {
     console.error("build.mjs: cannot find the progression-studio app. Tried:\n  " + candidates.join("\n  ")
-      + "\nPass the path explicitly, or set MUSIC_SUITE.");
+      + "\nPass the path explicitly, or set MTILT_SUITE.");
     process.exit(1);
   }
   return found;
