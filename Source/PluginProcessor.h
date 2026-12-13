@@ -3,6 +3,7 @@
 #include "../enkerli-juce/src/MidiClipScheduler.h"
 #include "../enkerli-juce/src/TransportSnapshot.h"
 #include "SuiteLibraryJuce.h"
+#include "SuiteLibraryCloud.h"
 #include "../enkerli-juce/src/MidiInputCollector.h"
 
 // Progression Studio plugin — the corpus-driven generator as an aumi MIDI
@@ -16,6 +17,7 @@ public:
         : juce::AudioProcessor (BusesProperties()) // MIDI effect: no audio buses
     {
         enkerli::suitejuce::useAppGroup();   // iPad: the suite's shared library folder
+        enkerliSuiteLibraryUseICloud();      // and, in the app, the suite's iCloud folder
     }
 
     void prepareToPlay (double newSampleRate, int) override { sampleRate = newSampleRate; }
